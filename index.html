@@ -3,953 +3,617 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>簡易中醫圖解地圖｜10 大主題 100 張知識卡</title>
+  <title>簡易中醫圖解地圖｜100 張直式教具卡</title>
   <style>
     :root {
-      /* 中醫溫潤紙感配色系統 */
-      --bg-paper: #f7f4ed;
-      --bg-card: #fffdf9;
-      --bg-subtle: #eee9de;
-      --text-ink: #2c2a27;
-      --text-muted: #68635a;
-      --border-light: #e0d9cb;
+      /* 確立的教具卡色票 */
+      --bg-desk: #e9e3d5;
+      --card-bg: #f5f0e4;
+      --card-surface: #fcfaf4;
+      --ink: #23211e;
+      --ink-muted: #5c574e;
+      --line: #2b2824;
+      --line-soft: #cfc7b6;
 
-      /* 五行主題輔助色 */
-      --c-wood: #4f7754;   /* 木 / 肝 */
-      --c-fire: #b84a39;   /* 火 / 心 / 硃砂 */
-      --c-earth: #b58438;  /* 土 / 脾 */
-      --c-metal: #7b8288;  /* 金 / 肺 */
-      --c-water: #3a5a78;  /* 水 / 腎 */
+      --wu-wood: #3d6b47;
+      --wu-fire: #b83b2d;
+      --wu-earth: #a67c2e;
+      --wu-metal: #7c7652;
+      --wu-water: #2f5d80;
 
-      --radius: 14px;
-      --shadow: 0 6px 20px rgba(44, 42, 39, 0.06);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-serif: "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-paper);
-      color: var(--text-ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg-desk);
+      color: var(--ink);
+      line-height: 1.5;
     }
 
-    /* ===== Header ===== */
-    header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-light);
-      padding: 2rem 1.25rem 1.5rem;
-      text-align: center;
-    }
-
-    .brand-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--c-fire);
-      border: 1px solid rgba(184, 74, 57, 0.35);
-      background: rgba(184, 74, 57, 0.06);
-      padding: 0.2rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-
-    header h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.45rem;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 600px;
-      margin: 0 auto 1.25rem;
-    }
-
-    /* 搜尋列與進度條 */
-    .toolbar {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.6rem 1rem;
-      border: 1px solid var(--border-light);
-      border-radius: 999px;
-      background: var(--bg-paper);
-      font-size: 0.92rem;
-      color: var(--text-ink);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--c-fire);
-    }
-
-    .progress-pill {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* ===== 主題篩選分頁 ===== */
-    .nav-wrapper {
+    /* 頂部控制列（非卡片本體） */
+    .site-bar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(247, 244, 237, 0.94);
+      z-index: 30;
+      background: rgba(245, 240, 228, 0.95);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .topic-tabs {
-      max-width: 1200px;
-      margin: 0 auto;
+      border-bottom: 1.5px solid var(--line);
       padding: 0.75rem 1rem;
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .topic-tabs::-webkit-scrollbar { display: none; }
-
-    .tab-btn {
-      flex: 0 0 auto;
-      border: 1px solid var(--border-light);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
     }
 
-    .tab-btn:hover {
-      border-color: var(--text-ink);
-      color: var(--text-ink);
-    }
-
-    .tab-btn.active {
-      background: var(--text-ink);
-      color: #fff;
-      border-color: var(--text-ink);
-    }
-
-    .tab-count {
-      font-size: 0.72rem;
-      opacity: 0.75;
-    }
-
-    /* ===== 主內容區：卡片網格 ===== */
-    main {
-      max-width: 1200px;
+    .site-bar-inner {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 1.75rem 1rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
     }
 
-    .topic-banner {
-      margin-bottom: 1.25rem;
+    .top-row {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .topic-banner h2 {
-      font-family: var(--font-serif);
-      font-size: 1.3rem;
-      font-weight: 700;
-    }
-
-    .topic-banner p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .tcm-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 2px 8px rgba(44, 42, 39, 0.03);
-    }
-
-    .tcm-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-      border-color: #cfc6b5;
-    }
-
-    /* 佔位卡（待擴充）樣式 */
-    .tcm-card.is-placeholder {
-      background: #f3efe6;
-      border-style: dashed;
-      opacity: 0.82;
-    }
-
-    .card-visual {
-      aspect-ratio: 4 / 3;
-      background: #faf7f0;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
+      gap: 0.75rem;
       align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      position: relative;
+      justify-content: space-between;
     }
 
-    .card-visual svg {
-      width: 100%;
-      height: 100%;
-      max-height: 175px;
-    }
-
-    .card-no {
-      position: absolute;
-      top: 0.6rem;
-      left: 0.7rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      background: rgba(255, 253, 249, 0.9);
-      padding: 0.12rem 0.45rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-light);
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.7rem;
-      font-size: 0.72rem;
-      padding: 0.12rem 0.45rem;
-      border-radius: 6px;
-      color: #fff;
-      background: var(--c-wood);
-    }
-
-    .card-body {
-      padding: 1rem 1.05rem 1.15rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-topic-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .card-title {
+    .brand-title {
       font-family: var(--font-serif);
       font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 0.35rem;
-      color: var(--text-ink);
     }
 
-    .card-summary {
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .controls input, .controls select {
+      padding: 0.42rem 0.75rem;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: var(--card-surface);
+      color: var(--ink);
       font-size: 0.88rem;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
-    /* ===== 放大檢視 Modal ===== */
-    .modal-backdrop {
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--line);
+      background: var(--card-surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--ink);
+      color: var(--card-bg);
+    }
+
+    /* 卡片網格 */
+    .grid {
+      max-width: 1280px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.35rem;
+    }
+
+    /* 直式教具卡本體（3:4 比例） */
+    .sheet-card {
+      background: var(--card-bg);
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      aspect-ratio: 3 / 4;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(35, 33, 30, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sheet-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(35, 33, 30, 0.2);
+    }
+    .sheet-card.placeholder {
+      border-style: dashed;
+      background: #efeae0;
+      opacity: 0.85;
+    }
+
+    /* 固定卡頭 */
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      margin-bottom: 0.35rem;
+    }
+    .sheet-no {
+      background: var(--ink);
+      color: var(--card-bg);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .wu-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .wu-dots i {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* 標題區 */
+    .sheet-title-wrap {
+      text-align: center;
+      margin-bottom: 0.45rem;
+    }
+    .sheet-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .sheet-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* 中央圖解區 */
+    .sheet-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1.2px solid var(--line-soft);
+      border-radius: 6px;
+      background: var(--card-surface);
+      padding: 0.45rem;
+    }
+    .sheet-body svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    /* 固定卡尾 */
+    .sheet-foot {
+      margin-top: 0.45rem;
+      text-align: center;
+      border-top: 1px solid var(--line-soft);
+      padding-top: 0.3rem;
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+    }
+    .sheet-foot strong { color: var(--ink); font-size: 0.68rem; }
+
+    /* 放大檢視 Modal */
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(30, 28, 25, 0.68);
-      backdrop-filter: blur(4px);
-      z-index: 100;
+      background: rgba(20, 18, 16, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
+      z-index: 100;
     }
+    .modal.open { display: flex; }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      background: var(--bg-card);
-      width: 100%;
-      max-width: 780px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border-light);
+    .modal-wrap {
       display: flex;
       flex-direction: column;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--border-light);
-      position: sticky;
-      top: 0;
-      background: var(--bg-card);
-      z-index: 2;
+      gap: 0.75rem;
+      max-height: 95vh;
+      width: 100%;
+      max-width: 560px;
     }
 
-    .modal-actions {
+    .modal-toolbar {
       display: flex;
       gap: 0.5rem;
     }
 
     .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--card-surface);
+      color: var(--ink);
       font-size: 0.85rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-paper);
-      color: var(--text-ink);
       cursor: pointer;
-      transition: background 0.15s;
     }
-
-    .btn:hover { background: var(--bg-subtle); }
-    .btn-primary {
-      background: var(--c-fire);
+    .btn.primary {
+      background: var(--wu-fire);
       color: #fff;
-      border-color: var(--c-fire);
-    }
-    .btn-primary:hover { background: #a13f30; }
-
-    .modal-content {
-      padding: 1.5rem;
+      border-color: var(--wu-fire);
     }
 
-    .modal-visual {
-      background: #faf7f0;
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 1.5rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .modal-visual svg {
+    .modal-sheet-holder {
       width: 100%;
-      max-width: 340px;
-      height: auto;
+      overflow-y: auto;
+    }
+    .modal-sheet-holder .sheet-card {
+      aspect-ratio: auto;
+      min-height: 640px;
+      cursor: default;
+      transform: none;
     }
 
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      margin-bottom: 0.4rem;
+    /* 手機版響應式微調 */
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .sheet-card { aspect-ratio: auto; min-height: 430px; }
     }
 
-    .modal-subtitle {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .detail-box {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-    }
-
-    .detail-box h4 {
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      color: var(--c-fire);
-      margin-bottom: 0.35rem;
-    }
-
-    .detail-box p {
-      font-size: 0.9rem;
-    }
-
-    /* 手機版響應式表單（五行/食物性味矩陣自動直排） */
-    .responsive-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.75rem;
-      font-size: 0.88rem;
-    }
-
-    .responsive-table th,
-    .responsive-table td {
-      border: 1px solid var(--border-light);
-      padding: 0.55rem 0.65rem;
-      text-align: left;
-    }
-
-    .responsive-table th {
-      background: var(--bg-subtle);
-      font-weight: 600;
-    }
-
-    @media (max-width: 600px) {
-      .responsive-table thead { display: none; }
-      .responsive-table tr {
-        display: block;
-        border: 1px solid var(--border-light);
-        border-radius: 8px;
-        margin-bottom: 0.65rem;
-        background: var(--bg-paper);
-      }
-      .responsive-table td {
-        display: flex;
-        justify-content: space-between;
-        border: none;
-        border-bottom: 1px dashed var(--border-light);
-      }
-      .responsive-table td:last-child { border-bottom: none; }
-      .responsive-table td::before {
-        content: attr(data-label);
-        font-weight: 600;
-        color: var(--text-muted);
-        margin-right: 0.75rem;
-      }
-    }
-
-    /* ===== Footer ===== */
-    footer {
-      border-top: 1px solid var(--border-light);
-      background: var(--bg-card);
-      padding: 2rem 1.25rem;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    footer .disclaimer {
-      max-width: 720px;
-      margin: 0.5rem auto 0;
-      padding: 0.75rem 1rem;
-      background: var(--bg-paper);
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      font-size: 0.8rem;
-    }
-
-    /* ===== 列印單張卡片最佳化 ===== */
     @media print {
       body * { visibility: hidden; }
-      .modal-backdrop.open,
-      .modal-backdrop.open .modal-sheet,
-      .modal-backdrop.open .modal-sheet * {
+      .modal.open, .modal.open .modal-sheet-holder, .modal.open .modal-sheet-holder * {
         visibility: visible;
       }
-      .modal-backdrop.open {
-        position: static;
-        background: none;
-        padding: 0;
-      }
-      .modal-sheet {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        max-width: 100%;
-        max-height: none;
-      }
-      .modal-actions { display: none !important; }
+      .modal.open { position: static; background: none; padding: 0; }
+      .modal-toolbar { display: none !important; }
+      .modal-sheet-holder .sheet-card { box-shadow: none; }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <span class="brand-tag">TCM VISUAL ATLAS · 100 CARDS</span>
-    <h1>簡易中醫圖解地圖</h1>
-    <p>將中醫核心觀念整理為 10 大主題、100 張極簡圖文卡，支援 SVG 向量圖解縮放與單張列印存檔。</p>
-
-    <div class="toolbar">
-      <div class="search-box">
-        <input type="search" id="searchInput" placeholder="搜尋關鍵字（例如：子時、肝、五行、寒熱、元氣…）" />
+  <header class="site-bar">
+    <div class="site-bar-inner">
+      <div class="top-row">
+        <div class="brand-title">簡易中醫圖解地圖（100 張教具卡架構）</div>
+        <div class="controls">
+          <input id="q" type="search" placeholder="搜尋卡號、主題、臟腑…" />
+          <select id="layoutFilter">
+            <option value="ALL">全部版型</option>
+            <option value="clock">時辰鐘環狀</option>
+            <option value="organ-hub">臟腑六宮格</option>
+            <option value="five-bands">五志橫條</option>
+            <option value="wuxing-matrix">五行星芒表</option>
+            <option value="food-grid">食物五性矩陣</option>
+            <option value="meridian-list">經絡總覽表</option>
+            <option value="yinyang-split">陰陽對比卡</option>
+            <option value="qi-body">氣位人體圖</option>
+          </select>
+        </div>
       </div>
-      <div class="progress-pill" id="progressPill">載入中…</div>
+      <div class="tabs" id="tabs"></div>
     </div>
   </header>
 
-  <nav class="nav-wrapper">
-    <div class="topic-tabs" id="topicTabs"></div>
-  </nav>
+  <main class="grid" id="grid"></main>
 
-  <main>
-    <div class="topic-banner" id="topicBanner"></div>
-    <div class="card-grid" id="cardGrid"></div>
-  </main>
-
-  <!-- 單張卡片放大檢視 Modal -->
-  <div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <span id="modalCardNo" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;"></span>
-        <div class="modal-actions">
-          <button class="btn btn-primary" onclick="window.print()">列印／存成單張 PDF</button>
-          <button class="btn" id="closeModalBtn">關閉</button>
-        </div>
+  <div class="modal" id="modal" aria-modal="true" role="dialog">
+    <div class="modal-wrap">
+      <div class="modal-toolbar">
+        <button class="btn primary" onclick="window.print()">列印／存成單張 PDF</button>
+        <button class="btn" id="closeModal">關閉</button>
       </div>
-      <div class="modal-content" id="modalContent"></div>
+      <div class="modal-sheet-holder" id="modalHolder"></div>
     </div>
   </div>
 
-  <footer>
-    <p><strong>簡易中醫圖解地圖</strong>｜原創整理教材架構（資料與 SVG 向量圖持續擴充中）</p>
-    <div class="disclaimer">
-      免責聲明：本網站內容僅供傳統中醫文化與日常養生學習參考，非屬醫療診斷、治療或用藥處方。身體若有不適或疾病疑慮，請諮詢合格中醫師或專業醫療人員。
-    </div>
-  </footer>
-
   <script>
-    /**
-     * 1. 主題定義（共 10 大主題，預計 100 張）
-     */
     const TOPICS = [
-      { id: "T01", name: "中醫基礎", count: 5,  desc: "先認識中醫看身體的基本觀念：陰陽、五行、氣血津液、臟腑、經絡總覽。" },
-      { id: "T02", name: "五臟六腑", count: 12, desc: "每個臟腑一張：肝、心、脾、肺、腎、心包、膽、小腸、胃、大腸、膀胱、三焦。" },
-      { id: "T03", name: "子午流注", count: 13, desc: "一張總覽加上十二個時辰各一張，對應氣血循行與作息建議。" },
-      { id: "T04", name: "五行對應", count: 10, desc: "木、火、土、金、水對應的季節、顏色、味道、情緒、五官與相生相剋。" },
-      { id: "T05", name: "臟腑與情緒", count: 10, desc: "中醫怎麼把五志（怒、喜、思、悲、恐）與五臟連動起來看。" },
-      { id: "T06", name: "陰與陽", count: 6,  desc: "陰陽的基本觀念，以及在一天、四季與身體上的對應。" },
-      { id: "T07", name: "氣", count: 6,  desc: "氣從哪裡來、分成哪幾種：元氣、宗氣、營氣、衛氣。" },
-      { id: "T08", name: "十二經絡走向", count: 12, desc: "簡化示意線＋起止點文字標註，快速掌握十二正經的走向。" },
-      { id: "T09", name: "食物性味", count: 14, desc: "食物的寒、涼、平、溫、熱五性，與酸、苦、甘、辛、鹹五味分類。" },
-      { id: "T10", name: "身體訊號與習慣", count: 12, desc: "從睡眠、消化、精神狀態觀察身體，搭配傳統日常養生習慣。" }
+      { id: "T01", name: "中醫基礎", count: 5 },
+      { id: "T02", name: "五臟六腑", count: 12 },
+      { id: "T03", name: "子午流注", count: 13 },
+      { id: "T04", name: "五行對應", count: 10 },
+      { id: "T05", name: "臟腑與情緒", count: 10 },
+      { id: "T06", name: "陰與陽", count: 6 },
+      { id: "T07", name: "氣", count: 6 },
+      { id: "T08", name: "十二經絡", count: 12 },
+      { id: "T09", name: "食物性味", count: 14 },
+      { id: "T10", name: "訊號與習慣", count: 12 }
     ];
 
-    /**
-     * 2. SVG 向量圖解庫（可擴充：新增函式即可畫出新圖解）
-     */
-    const SVG_RENDERERS = {
-      // 陰陽太極圖
-      yinyang: () => `
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="88" fill="#fffdf9" stroke="#2c2a27" stroke-width="3"/>
-          <path d="M100 12 A88 88 0 0 1 100 188 A44 44 0 0 1 100 100 A44 44 0 0 0 100 12Z" fill="#2c2a27"/>
-          <circle cx="100" cy="56" r="13" fill="#2c2a27"/>
-          <circle cx="100" cy="144" r="13" fill="#fffdf9"/>
-          <text x="48" y="106" font-size="14" fill="#2c2a27" font-weight="bold">陽</text>
-          <text x="138" y="106" font-size="14" fill="#fffdf9" font-weight="bold">陰</text>
+    // 版型渲染器註冊表（後續擴充新卡片時直接呼叫對應版型）
+    const LAYOUTS = {
+      clock: () => `
+        <svg viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="134" fill="#f5f0e4" stroke="#23211e" stroke-width="2.5"/>
+          <circle cx="150" cy="150" r="96" fill="#fcfaf4" stroke="#23211e" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="46" fill="#23211e"/>
+          <text x="150" y="146" text-anchor="middle" fill="#f5f0e4" font-size="13" font-weight="bold">十二時辰</text>
+          <text x="150" y="164" text-anchor="middle" fill="#f5f0e4" font-size="13" font-weight="bold">養生鐘</text>
+          <text x="150" y="34" text-anchor="middle" fill="#23211e" font-size="16" font-weight="bold">膽</text>
+          <text x="242" y="85" text-anchor="middle" fill="#3d6b47" font-size="16" font-weight="bold">肝</text>
+          <text x="266" y="156" text-anchor="middle" fill="#7c7652" font-size="16" font-weight="bold">肺</text>
+          <text x="220" y="255" text-anchor="middle" fill="#a67c2e" font-size="16" font-weight="bold">脾</text>
+          <text x="150" y="280" text-anchor="middle" fill="#b83b2d" font-size="16" font-weight="bold">心</text>
+          <text x="54" y="156" text-anchor="middle" fill="#2f5d80" font-size="16" font-weight="bold">腎</text>
         </svg>`,
 
-      // 五行生剋星芒圖
-      wuxing: () => `
-        <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b5a996"/>
-            </marker>
-          </defs>
-          <!-- 相生外圓五邊形 -->
-          <polygon points="120,26 196,82 167,172 73,172 44,82" fill="none" stroke="#c8beac" stroke-width="2"/>
-          <!-- 相剋五角星 -->
-          <polygon points="120,26 167,172 44,82 196,82 73,172" fill="none" stroke="#d8cfc0" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <!-- 木火土金水節點 -->
-          <circle cx="120" cy="26" r="18" fill="#4f7754"/><text x="120" y="31" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">木</text>
-          <circle cx="196" cy="82" r="18" fill="#b84a39"/><text x="196" y="87" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">火</text>
-          <circle cx="167" cy="172" r="18" fill="#b58438"/><text x="167" y="177" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">土</text>
-          <circle cx="73" cy="172" r="18" fill="#7b8288"/><text x="73" y="177" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">金</text>
-          <circle cx="44" cy="82" r="18" fill="#3a5a78"/><text x="44" y="87" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">水</text>
-          <text x="120" y="114" text-anchor="middle" fill="#68635a" font-size="11">實線相生｜虛線相剋</text>
-        </svg>`,
-
-      // 十二時辰養生鐘
-      shichenClock: () => {
-        const items = ["膽","肝","肺","大腸","胃","脾","心","小腸","膀胱","腎","心包","三焦"];
-        const labels = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
-        let segs = "";
-        for (let i = 0; i < 12; i++) {
-          const angle = (i * 30 - 90) * (Math.PI / 180);
-          const x = 110 + 78 * Math.cos(angle);
-          const y = 110 + 78 * Math.sin(angle);
-          const ix = 110 + 50 * Math.cos(angle);
-          const iy = 110 + 50 * Math.sin(angle);
-          segs += `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c2a27">${labels[i]}</text>`;
-          segs += `<text x="${ix}" y="${iy+3}" text-anchor="middle" font-size="8.5" fill="#68635a">${items[i]}</text>`;
-        }
-        return `
-          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="110" cy="110" r="96" fill="#fffdf9" stroke="#2c2a27" stroke-width="2"/>
-            <circle cx="110" cy="110" r="65" fill="none" stroke="#e0d9cb" stroke-width="1"/>
-            <circle cx="110" cy="110" r="32" fill="#f7f4ed" stroke="#b84a39" stroke-width="1.5"/>
-            <text x="110" y="108" text-anchor="middle" font-size="10" font-weight="bold" fill="#b84a39">子午</text>
-            <text x="110" y="121" text-anchor="middle" font-size="10" font-weight="bold" fill="#b84a39">流注</text>
-            ${segs}
-          </svg>`;
-      },
-
-      // 臟腑圖示（簡潔圓章風格）
-      organBadge: (char, color = "#4f7754", sub = "") => `
-        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="15" width="160" height="120" rx="16" fill="#fffdf9" stroke="${color}" stroke-width="2"/>
-          <circle cx="100" cy="65" r="32" fill="${color}" opacity="0.14"/>
-          <text x="100" y="75" text-anchor="middle" font-family="serif" font-size="34" font-weight="bold" fill="${color}">${char}</text>
-          <text x="100" y="114" text-anchor="middle" font-size="12" fill="#68635a">${sub}</text>
-        </svg>`,
-
-      // 食物五性溫度條
-      foodTemp: () => `
-        <svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="tempGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#3a5a78"/>
-              <stop offset="25%" stop-color="#6fa3c7"/>
-              <stop offset="50%" stop-color="#c9bfa9"/>
-              <stop offset="75%" stop-color="#d98a4e"/>
-              <stop offset="100%" stop-color="#b84a39"/>
-            </linearGradient>
-          </defs>
-          <rect x="20" y="45" width="200" height="22" rx="11" fill="url(#tempGrad)"/>
-          <g font-size="12" font-weight="bold" fill="#2c2a27" text-anchor="middle">
-            <text x="36" y="92">寒</text>
-            <text x="78" y="92">涼</text>
-            <text x="120" y="92">平</text>
-            <text x="162" y="92">溫</text>
-            <text x="204" y="92">熱</text>
+      "organ-hub": (d) => `
+        <svg viewBox="0 0 320 340">
+          <rect x="12" y="14" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
+          <rect x="218" y="14" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
+          <rect x="12" y="128" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
+          <rect x="218" y="128" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
+          <rect x="12" y="242" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
+          <rect x="218" y="242" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
+          <circle cx="160" cy="170" r="46" fill="#3d6b47" opacity="0.16" stroke="#3d6b47" stroke-width="2"/>
+          <text x="160" y="182" text-anchor="middle" font-family="serif" font-size="40" font-weight="bold" fill="#3d6b47">${d.char || "肝"}</text>
+          <g font-size="11" fill="#23211e" text-anchor="middle">
+            <text x="57" y="52" font-weight="bold">1 主疏泄</text><text x="57" y="70" fill="#5c574e">條達氣機</text>
+            <text x="57" y="166" font-weight="bold">2 主藏血</text><text x="57" y="184" fill="#5c574e">人臥血歸</text>
+            <text x="57" y="280" font-weight="bold">3 開竅於目</text><text x="57" y="298" fill="#5c574e">肝血養眼</text>
+            <text x="263" y="52" font-weight="bold">4 其華在爪</text><text x="263" y="70" fill="#5c574e">筋之餘也</text>
+            <text x="263" y="166" font-weight="bold">5 在志為怒</text><text x="263" y="184" fill="#5c574e">五行屬木</text>
+            <text x="263" y="280" font-weight="bold">6 應春季</text><text x="263" y="298" fill="#5c574e">青色酸味</text>
           </g>
-          <text x="120" y="30" text-anchor="middle" font-size="11" fill="#68635a">清熱降火 ← 中和調養 → 溫補散寒</text>
         </svg>`,
 
-      // 尚未繪製的佔位圖
-      placeholder: (no) => `
-        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="16" width="164" height="108" rx="10" fill="none" stroke="#c8beac" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <text x="100" y="68" text-anchor="middle" font-size="12" fill="#8b8478">SVG 圖解待補</text>
-          <text x="100" y="88" text-anchor="middle" font-size="11" fill="#a8a093">${no}</text>
+      "five-bands": () => `
+        <svg viewBox="0 0 320 340">
+          ${[
+            ["怒","肝","怒傷肝 · 氣上","#3d6b47","↑",10],
+            ["喜","心","喜傷心 · 氣緩","#b83b2d","≈",74],
+            ["思","脾","思傷脾 · 氣結","#a67c2e","◎",138],
+            ["悲","肺","悲傷肺 · 氣消","#7c7652","•••",202],
+            ["恐","腎","恐傷腎 · 氣下","#2f5d80","↓",266]
+          ].map(([e,o,txt,c,sym,y]) => `
+            <rect x="10" y="${y}" width="300" height="56" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.8"/>
+            <circle cx="42" cy="${y+28}" r="18" fill="${c}"/><text x="42" y="${y+34}" text-anchor="middle" fill="#fff" font-weight="bold">${e}</text>
+            <text x="74" y="${y+33}" font-size="12" fill="#23211e">→</text>
+            <circle cx="104" cy="${y+28}" r="18" fill="#fff" stroke="${c}" stroke-width="2"/><text x="104" y="${y+34}" text-anchor="middle" fill="${c}" font-weight="bold">${o}</text>
+            <text x="134" y="${y+33}" font-size="13" font-weight="bold" fill="#23211e">${txt}</text>
+            <text x="292" y="${y+35}" text-anchor="end" font-size="18" font-weight="bold" fill="${c}">${sym}</text>
+          `).join("")}
+        </svg>`,
+
+      "wuxing-matrix": () => `
+        <svg viewBox="0 0 320 340">
+          <polygon points="160,24 252,92 217,198 103,198 68,92" fill="none" stroke="#23211e" stroke-width="1.8"/>
+          <polygon points="160,24 217,198 68,92 252,92 103,198" fill="none" stroke="#b83b2d" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <circle cx="160" cy="24" r="20" fill="#3d6b47"/><text x="160" y="30" text-anchor="middle" fill="#fff" font-weight="bold">木</text>
+          <circle cx="252" cy="92" r="20" fill="#b83b2d"/><text x="252" y="98" text-anchor="middle" fill="#fff" font-weight="bold">火</text>
+          <circle cx="217" cy="198" r="20" fill="#a67c2e"/><text x="217" y="204" text-anchor="middle" fill="#fff" font-weight="bold">土</text>
+          <circle cx="103" cy="198" r="20" fill="#7c7652"/><text x="103" y="204" text-anchor="middle" fill="#fff" font-weight="bold">金</text>
+          <circle cx="68" cy="92" r="20" fill="#2f5d80"/><text x="68" y="98" text-anchor="middle" fill="#fff" font-weight="bold">水</text>
+          <g font-size="11" text-anchor="middle">
+            <rect x="10" y="232" width="60" height="24" fill="#3d6b47"/><text x="40" y="248" fill="#fff">木·肝</text>
+            <rect x="72" y="232" width="60" height="24" fill="#b83b2d"/><text x="102" y="248" fill="#fff">火·心</text>
+            <rect x="134" y="232" width="60" height="24" fill="#a67c2e"/><text x="164" y="248" fill="#fff">土·脾</text>
+            <rect x="196" y="232" width="60" height="24" fill="#7c7652"/><text x="226" y="248" fill="#fff">金·肺</text>
+            <rect x="258" y="232" width="52" height="24" fill="#2f5d80"/><text x="284" y="248" fill="#fff">水·腎</text>
+            <text x="160" y="282" fill="#23211e">季：春 · 夏 · 長夏 · 秋 · 冬</text>
+            <text x="160" y="304" fill="#5c574e">味：酸 · 苦 · 甘 · 辛 · 鹹</text>
+          </g>
+        </svg>`,
+
+      "food-grid": () => `
+        <svg viewBox="0 0 320 340">
+          ${[
+            ["寒","#2f5d80",["西瓜","苦瓜","螃蟹","香蕉"]],
+            ["涼","#3d6b47",["綠豆","白蘿蔔","水梨","絲瓜"]],
+            ["平","#7c7652",["白米","雞蛋","地瓜","玉米"]],
+            ["溫","#a67c2e",["生薑","蔥","雞肉","龍眼"]],
+            ["熱","#b83b2d",["辣椒","肉桂","胡椒","乾薑"]]
+          ].map(([t,c,foods],i) => {
+            const x = 10 + i * 61;
+            return `
+              <rect x="${x}" y="12" width="57" height="36" rx="6" fill="${c}"/>
+              <text x="${x+28.5}" y="36" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">${t}</text>
+              ${foods.map((f,j) => `
+                <rect x="${x}" y="${58 + j*66}" width="57" height="58" rx="5" fill="#f5f0e4" stroke="#cfc7b6"/>
+                <text x="${x+28.5}" y="${92 + j*66}" text-anchor="middle" font-size="12" fill="#23211e">${f}</text>
+              `).join("")}
+            `;
+          }).join("")}
+        </svg>`,
+
+      "meridian-list": () => `
+        <svg viewBox="0 0 320 340">
+          ${[
+            ["1","手太陰肺經","寅時 3–5","#7c7652"],
+            ["2","手陽明大腸經","卯時 5–7","#7c7652"],
+            ["3","足陽明胃經","辰時 7–9","#a67c2e"],
+            ["4","足太陰脾經","巳時 9–11","#a67c2e"],
+            ["5","手少陰心經","午時 11–13","#b83b2d"],
+            ["6","手太陽小腸經","未時 13–15","#b83b2d"],
+            ["7","足太陽膀胱經","申時 15–17","#2f5d80"],
+            ["8","足少陰腎經","酉時 17–19","#2f5d80"],
+            ["9","手厥陰心包經","戌時 19–21","#b83b2d"],
+            ["10","手少陽三焦經","亥時 21–23","#b83b2d"],
+            ["11","足少陽膽經","子時 23–1","#3d6b47"],
+            ["12","足厥陰肝經","丑時 1–3","#3d6b47"]
+          ].map(([n,name,time,c],i) => {
+            const y = 10 + i * 27;
+            return `
+              <rect x="8" y="${y}" width="304" height="23" rx="4" fill="${c}" opacity="0.14"/>
+              <circle cx="24" cy="${y+11.5}" r="8" fill="${c}"/><text x="24" y="${y+15}" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">${n}</text>
+              <text x="42" y="${y+15.5}" font-size="11.5" font-weight="bold" fill="#23211e">${name}</text>
+              <text x="304" y="${y+15.5}" text-anchor="end" font-size="10.5" fill="#5c574e">${time}</text>
+            `;
+          }).join("")}
+        </svg>`,
+
+      "yinyang-split": () => `
+        <svg viewBox="0 0 320 340">
+          <rect x="12" y="16" width="88" height="148" rx="8" fill="#fcfaf4" stroke="#23211e" stroke-width="1.8"/>
+          <text x="56" y="64" text-anchor="middle" font-size="36" font-weight="bold" fill="#b83b2d">陽</text>
+          <text x="56" y="96" text-anchor="middle" font-size="11" fill="#5c574e">明亮·溫熱</text>
+          <text x="56" y="116" text-anchor="middle" font-size="11" fill="#5c574e">向上·向外</text>
+          <circle cx="160" cy="90" r="52" fill="#fcfaf4" stroke="#23211e" stroke-width="2.2"/>
+          <path d="M160 38 A52 52 0 0 1 160 142 A26 26 0 0 1 160 90 A26 26 0 0 0 160 38Z" fill="#23211e"/>
+          <rect x="220" y="16" width="88" height="148" rx="8" fill="#23211e"/>
+          <text x="264" y="64" text-anchor="middle" font-size="36" font-weight="bold" fill="#f5f0e4">陰</text>
+          <text x="264" y="96" text-anchor="middle" font-size="11" fill="#cfc7b6">幽暗·寒涼</text>
+          <text x="264" y="116" text-anchor="middle" font-size="11" fill="#cfc7b6">向下·向內</text>
+          <g font-size="12" fill="#23211e">
+            <rect x="12" y="182" width="142" height="66" rx="8" fill="#fcfaf4" stroke="#23211e"/><text x="83" y="210" text-anchor="middle" font-weight="bold">陰陽對立</text><text x="83" y="232" text-anchor="middle" font-size="10.5" fill="#5c574e">寒熱制約</text>
+            <rect x="166" y="182" width="142" height="66" rx="8" fill="#fcfaf4" stroke="#23211e"/><text x="237" y="210" text-anchor="middle" font-weight="bold">陰陽互根</text><text x="237" y="232" text-anchor="middle" font-size="10.5" fill="#5c574e">彼此依存</text>
+            <rect x="12" y="260" width="142" height="66" rx="8" fill="#fcfaf4" stroke="#23211e"/><text x="83" y="288" text-anchor="middle" font-weight="bold">陰陽消長</text><text x="83" y="310" text-anchor="middle" font-size="10.5" fill="#5c574e">晝夜交替</text>
+            <rect x="166" y="260" width="142" height="66" rx="8" fill="#fcfaf4" stroke="#23211e"/><text x="237" y="288" text-anchor="middle" font-weight="bold">陰陽轉化</text><text x="237" y="310" text-anchor="middle" font-size="10.5" fill="#5c574e">物極必反</text>
+          </g>
+        </svg>`,
+
+      "qi-body": () => `
+        <svg viewBox="0 0 320 340">
+          <circle cx="160" cy="48" r="24" fill="#d7c294"/>
+          <path d="M118 88 Q160 76 202 88 L216 200 L190 200 L185 316 L164 316 L160 220 L156 316 L135 316 L130 200 L104 200 Z" fill="#d7c294" opacity="0.72"/>
+          <circle cx="160" cy="126" r="16" fill="#7c7652"/><text x="160" y="131" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">宗</text>
+          <circle cx="160" cy="196" r="16" fill="#2f5d80"/><text x="160" y="201" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">元</text>
+          <circle cx="192" cy="156" r="13" fill="#b83b2d"/><text x="192" y="160" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">營</text>
+          <circle cx="122" cy="236" r="13" fill="#a67c2e"/><text x="122" y="240" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">衛</text>
+          <g font-size="11" fill="#23211e">
+            <rect x="10" y="96" width="84" height="54" rx="6" fill="#fcfaf4" stroke="#7c7652"/><text x="52" y="118" text-anchor="middle" font-weight="bold">宗氣</text><text x="52" y="136" text-anchor="middle" font-size="10" fill="#5c574e">胸中氣海</text>
+            <rect x="10" y="170" width="84" height="54" rx="6" fill="#fcfaf4" stroke="#2f5d80"/><text x="52" y="192" text-anchor="middle" font-weight="bold">元氣</text><text x="52" y="210" text-anchor="middle" font-size="10" fill="#5c574e">腎・丹田</text>
+            <rect x="226" y="96" width="84" height="54" rx="6" fill="#fcfaf4" stroke="#b83b2d"/><text x="268" y="118" text-anchor="middle" font-weight="bold">營氣</text><text x="268" y="136" text-anchor="middle" font-size="10" fill="#5c574e">脈中濡養</text>
+            <rect x="226" y="170" width="84" height="54" rx="6" fill="#fcfaf4" stroke="#a67c2e"/><text x="268" y="192" text-anchor="middle" font-weight="bold">衛氣</text><text x="268" y="210" text-anchor="middle" font-size="10" fill="#5c574e">脈外護表</text>
+          </g>
+        </svg>`,
+
+      placeholder: (card) => `
+        <svg viewBox="0 0 300 300">
+          <rect x="24" y="24" width="252" height="252" rx="12" fill="none" stroke="#a89f8e" stroke-width="2" stroke-dasharray="7 7"/>
+          <text x="150" y="140" text-anchor="middle" font-size="15" fill="#5c574e">待補圖解 #${card.no}</text>
+          <text x="150" y="166" text-anchor="middle" font-size="12" fill="#857d6e">${card.topicName}</text>
         </svg>`
     };
 
-    /**
-     * 3. 結構化卡片資料（未來只需在此擴充，或改為 fetch('./cards.json')）
-     * 先放 6 張「代表性示範卡」，其餘自動生成 94 張待補骨架卡，讓總數維持 100 張。
-     */
-    const COMPLETED_CARDS = [
-      {
-        id: "001",
-        topicId: "T01",
-        title: "陰陽總覽",
-        summary: "萬物皆有對立又互依的兩面：寒與熱、動與靜、表與裡。",
-        color: "#2c2a27",
-        svgKey: "yinyang",
-        badge: "示範卡",
-        points: [
-          { label: "核心概念", text: "陰陽不是絕對好壞，而是動態平衡。白天為陽、夜晚為陰；活動為陽、休息為陰。" },
-          { label: "身體對應", text: "背為陽、腹為陰；氣為陽、血為陰；亢奮發熱偏陽、畏寒倦怠偏陰。" }
-        ]
-      },
-      {
-        id: "002",
-        topicId: "T01",
-        title: "五行總覽",
-        summary: "木、火、土、金、水五種動態特質，透過相生與相剋維持秩序。",
-        color: "#4f7754",
-        svgKey: "wuxing",
-        badge: "示範卡",
-        points: [
-          { label: "相生順序", text: "木生火 → 火生土 → 土生金 → 金生水 → 水生木（資生與促進）。" },
-          { label: "相剋順序", text: "木剋土 → 土剋水 → 水剋火 → 火剋金 → 金剋木（制約與平衡）。" }
-        ]
-      },
-      {
-        id: "006",
-        topicId: "T02",
-        title: "肝｜藏血與疏泄",
-        summary: "五行屬木，主條達情緒與氣機，開竅於目，對應春季。",
-        color: "#4f7754",
-        svg: () => SVG_RENDERERS.organBadge("肝", "#4f7754", "五行屬木 · 主疏泄藏血"),
-        badge: "示範卡",
-        points: [
-          { label: "主要功能", text: "調暢全身氣機與情緒、儲存並調節血量、滋養眼睛與筋膜。" },
-          { label: "日常對照", text: "丑時（1–3點）宜熟睡養肝；常生氣或熬夜易覺得眼乾、肩頸緊。" }
-        ]
-      },
-      {
-        id: "018",
-        topicId: "T03",
-        title: "十二時辰養生鐘總覽",
-        summary: "一日十二時辰對應十二條經絡，順應氣血旺衰安排作息。",
-        color: "#b84a39",
-        svgKey: "shichenClock",
-        badge: "示範卡",
-        points: [
-          { label: "夜間修復", text: "亥（三焦）→ 子（膽）→ 丑（肝），建議 23 點前就寢，利於修復。" },
-          { label: "日間活動", text: "卯（大腸排便）→ 辰（胃吃早餐）→ 午（心宜小憩）→ 酉（腎收斂）。" }
-        ]
-      },
-      {
-        id: "041",
-        topicId: "T04",
-        title: "五行對應總表",
-        summary: "一張表快速對照五色、五味、五臟、五志與五官。",
-        color: "#b58438",
-        svgKey: "wuxing",
-        badge: "示範卡",
-        points: [
-          { label: "閱讀方式", text: "橫向觀察同類屬性（例如：春 → 木 → 肝 → 青 → 酸 → 怒 → 目）。" }
-        ],
-        table: {
-          headers: ["五行", "五臟", "季節", "五色", "五味", "五志"],
-          rows: [
-            ["木", "肝", "春", "青", "酸", "怒"],
-            ["火", "心", "夏", "紅", "苦", "喜"],
-            ["土", "脾", "長夏", "黃", "甘", "思"],
-            ["金", "肺", "秋", "白", "辛", "悲"],
-            ["水", "腎", "冬", "黑", "鹹", "恐"]
-          ]
-        }
-      },
-      {
-        id: "075",
-        topicId: "T09",
-        title: "食物五性：寒、涼、平、溫、熱",
-        summary: "依據食物進入體內後帶來的溫涼反應，搭配體質與季節選擇。",
-        color: "#b84a39",
-        svgKey: "foodTemp",
-        badge: "示範卡",
-        points: [
-          { label: "寒涼類", text: "如苦瓜、西瓜、綠豆；適合燥熱時適量清解，脾胃虛寒者宜少食。" },
-          { label: "溫熱類", text: "如生薑、桂圓、蔥蒜；適合畏寒或冬季溫養，易上火者斟酌。" },
-          { label: "平性類", text: "如白米、山藥、香菇；性質溫和，多數體質日常皆宜。" }
-        ]
-      }
+    const SEED_CARDS = [
+      { no: "005", topicId: "T08", title: "經絡總覽", sub: "十二經脈的名稱、手足、陰陽、臟腑與當令時辰", layout: "meridian-list" },
+      { no: "006", topicId: "T02", title: "肝：將軍之官", sub: "傳統中醫怎麼看「肝」—它主管什麼、對應什麼", layout: "organ-hub", char: "肝" },
+      { no: "018", topicId: "T03", title: "十二時辰養生鐘", sub: "子午流注：一天十二個時辰，各有一個當令的臟腑", layout: "clock" },
+      { no: "031", topicId: "T04", title: "五行對應總表", sub: "木、火、土、金、水：相生、相剋，與身體和自然的對應", layout: "wuxing-matrix" },
+      { no: "041", topicId: "T05", title: "五志與五臟", sub: "怒、喜、思、悲、恐—傳統中醫怎麼把情緒和臟腑連在一起", layout: "five-bands" },
+      { no: "051", topicId: "T06", title: "陰與陽：一張圖看懂", sub: "中醫最基本的一組觀念：一體的兩面，互相對應、互相變化", layout: "yinyang-split" },
+      { no: "057", topicId: "T07", title: "氣：元氣、宗氣、營氣、衛氣", sub: "中醫說的四種「氣」：從哪裡來、在哪裡、做什麼", layout: "qi-body" },
+      { no: "075", topicId: "T09", title: "食物的寒・涼・平・溫・熱", sub: "餐桌上常見的食物，傳統上怎麼分「性」與「味」", layout: "food-grid" }
     ];
 
-    // 補足 100 張骨架卡片（後續補上文案與 SVG 即可自動取代）
-    function buildAllCards() {
-      const result = [];
-      let globalIdx = 1;
-
-      TOPICS.forEach(topic => {
-        const existingInTopic = COMPLETED_CARDS.filter(c => c.topicId === topic.id);
-        for (let i = 0; i < topic.count; i++) {
-          const noStr = String(globalIdx).padStart(3, "0");
-          if (existingInTopic[i]) {
-            result.push({ ...existingInTopic[i], id: noStr, topicName: topic.name, isPlaceholder: false });
+    function build100Cards() {
+      const map = new Map(SEED_CARDS.map(c => [c.no, c]));
+      const out = [];
+      let n = 1;
+      for (const t of TOPICS) {
+        for (let i = 0; i < t.count; i++) {
+          const no = String(n).padStart(3, "0");
+          if (map.has(no)) {
+            out.push({ ...map.get(no), topicName: t.name, isPlaceholder: false });
           } else {
-            result.push({
-              id: noStr,
-              topicId: topic.id,
-              topicName: topic.name,
-              title: `${topic.name}｜圖卡 ${i + 1}`,
-              summary: "此卡片已完成編號建檔，待後續補齊文案與專屬 SVG 圖解。",
+            out.push({
+              no,
+              topicId: t.id,
+              topicName: t.name,
+              title: `${t.name}｜圖卡 ${i + 1}`,
+              sub: "骨架已建檔，待填入文案與版型",
+              layout: "placeholder",
               isPlaceholder: true
             });
           }
-          globalIdx++;
+          n++;
         }
-      });
-      return result;
+      }
+      return out;
     }
 
-    const ALL_CARDS = buildAllCards();
+    const CARDS = build100Cards();
+    let activeTopic = "ALL";
+    let query = "";
+    let activeLayout = "ALL";
 
-    /**
-     * 4. 畫面渲染與互動邏輯
-     */
-    let currentTopic = "ALL";
-    let searchQuery = "";
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("grid");
+    const modalEl = document.getElementById("modal");
+    const modalHolderEl = document.getElementById("modalHolder");
 
-    const topicTabsEl = document.getElementById("topicTabs");
-    const topicBannerEl = document.getElementById("topicBanner");
-    const cardGridEl = document.getElementById("cardGrid");
-    const searchInputEl = document.getElementById("searchInput");
-    const progressPillEl = document.getElementById("progressPill");
-    const modalEl = document.getElementById("cardModal");
-    const modalContentEl = document.getElementById("modalContent");
-    const modalCardNoEl = document.getElementById("modalCardNo");
+    function dotsHtml(topicName) {
+      const colors = ["#3d6b47","#b83b2d","#a67c2e","#7c7652","#2f5d80"];
+      return `<span class="wu-dots">${topicName} ${colors.map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
+    }
+
+    function cardHtml(c) {
+      const svg = (LAYOUTS[c.layout] || LAYOUTS.placeholder)(c);
+      return `
+        <article class="sheet-card ${c.isPlaceholder ? "placeholder" : ""}" data-no="${c.no}">
+          <div>
+            <div class="sheet-head">
+              <span class="sheet-no">圖解 ${c.no} / 100</span>
+              ${dotsHtml(c.topicName)}
+            </div>
+            <div class="sheet-title-wrap">
+              <h2 class="sheet-title">${c.title}</h2>
+              <p class="sheet-sub">${c.sub}</p>
+            </div>
+          </div>
+          <div class="sheet-body">${svg}</div>
+          <div class="sheet-foot">
+            <strong>簡易中醫圖解地圖</strong>｜本教材為中醫養生學習參考，不能取代醫師的診斷與治療。
+          </div>
+        </article>`;
+    }
 
     function renderTabs() {
-      const completedCount = ALL_CARDS.filter(c => !c.isPlaceholder).length;
-      progressPillEl.textContent = `已完成 ${completedCount} / ${ALL_CARDS.length} 張示範與圖卡`;
+      const items = [{ id: "ALL", name: "全部 100" }, ...TOPICS.map(t => ({ id: t.id, name: `${t.id.slice(1)} ${t.name}` }))];
+      tabsEl.innerHTML = items.map(it =>
+        `<button class="tab ${activeTopic === it.id ? "active" : ""}" data-id="${it.id}">${it.name}</button>`
+      ).join("");
+      tabsEl.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+        activeTopic = b.dataset.id;
+        renderTabs();
+        renderGrid();
+      }));
+    }
 
-      const tabs = [
-        { id: "ALL", label: "全部總覽", count: ALL_CARDS.length },
-        ...TOPICS.map(t => ({ id: t.id, label: `${t.id.replace("T","")} ${t.name}`, count: t.count }))
-      ];
-
-      topicTabsEl.innerHTML = tabs.map(t => `
-        <button class="tab-btn ${currentTopic === t.id ? "active" : ""}" data-topic="${t.id}">
-          <span>${t.label}</span>
-          <span class="tab-count">${t.count}</span>
-        </button>
-      `).join("");
-
-      topicTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          currentTopic = btn.dataset.topic;
-          renderTabs();
-          renderCards();
+    function renderGrid() {
+      const q = query.trim().toLowerCase();
+      const list = CARDS.filter(c =>
+        (activeTopic === "ALL" || c.topicId === activeTopic) &&
+        (activeLayout === "ALL" || c.layout === activeLayout) &&
+        (!q || c.no.includes(q) || c.title.toLowerCase().includes(q) || c.topicName.toLowerCase().includes(q))
+      );
+      gridEl.innerHTML = list.map(cardHtml).join("");
+      gridEl.querySelectorAll(".sheet-card").forEach(el => {
+        el.addEventListener("click", () => {
+          const card = CARDS.find(x => x.no === el.dataset.no);
+          if (!card) return;
+          modalHolderEl.innerHTML = cardHtml(card);
+          modalEl.classList.add("open");
         });
       });
     }
 
-    function getCardSvg(card) {
-      if (card.isPlaceholder) return SVG_RENDERERS.placeholder(`#${card.id}`);
-      if (typeof card.svg === "function") return card.svg();
-      if (card.svgKey && SVG_RENDERERS[card.svgKey]) return SVG_RENDERERS[card.svgKey]();
-      return SVG_RENDERERS.placeholder(`#${card.id}`);
-    }
+    document.getElementById("q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+    document.getElementById("layoutFilter").addEventListener("change", e => { activeLayout = e.target.value; renderGrid(); });
+    document.getElementById("closeModal").addEventListener("click", () => modalEl.classList.remove("open"));
+    modalEl.addEventListener("click", e => { if (e.target === modalEl) modalEl.classList.remove("open"); });
 
-    function renderCards() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = ALL_CARDS.filter(card => {
-        const matchTopic = currentTopic === "ALL" || card.topicId === currentTopic;
-        const matchSearch = !q ||
-          card.title.toLowerCase().includes(q) ||
-          card.summary.toLowerCase().includes(q) ||
-          card.topicName.toLowerCase().includes(q) ||
-          card.id.includes(q);
-        return matchTopic && matchSearch;
-      });
-
-      // 更新主題說明列
-      if (currentTopic === "ALL") {
-        topicBannerEl.innerHTML = `<h2>全部圖卡總覽</h2><p>顯示 ${filtered.length} 張卡片</p>`;
-      } else {
-        const t = TOPICS.find(x => x.id === currentTopic);
-        topicBannerEl.innerHTML = `<h2>${t.id.replace("T","主題 ")}｜${t.name}</h2><p>${t.desc}</p>`;
-      }
-
-      if (!filtered.length) {
-        cardGridEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:3rem 0;">找不到符合「${searchQuery}」的圖卡。</p>`;
-        return;
-      }
-
-      cardGridEl.innerHTML = filtered.map(card => `
-        <article class="tcm-card ${card.isPlaceholder ? "is-placeholder" : ""}" data-id="${card.id}">
-          <div class="card-visual">
-            <span class="card-no">#${card.id}</span>
-            ${card.badge ? `<span class="card-badge" style="background:${card.color || 'var(--c-wood)'}">${card.badge}</span>` : ""}
-            ${getCardSvg(card)}
-          </div>
-          <div class="card-body">
-            <div class="card-topic-label">${card.topicId.replace("T","主題 ")} · ${card.topicName}</div>
-            <h3 class="card-title">${card.title}</h3>
-            <p class="card-summary">${card.summary}</p>
-          </div>
-        </article>
-      `).join("");
-
-      cardGridEl.querySelectorAll(".tcm-card").forEach(el => {
-        el.addEventListener("click", () => openModal(el.dataset.id));
-      });
-    }
-
-    function openModal(id) {
-      const card = ALL_CARDS.find(c => c.id === id);
-      if (!card) return;
-
-      modalCardNoEl.textContent = `#${card.id} · ${card.topicName}`;
-
-      let extraHtml = "";
-      if (card.points && card.points.length) {
-        extraHtml += `<div class="detail-grid">
-          ${card.points.map(p => `
-            <div class="detail-box">
-              <h4>${p.label}</h4>
-              <p>${p.text}</p>
-            </div>
-          `).join("")}
-        </div>`;
-      }
-
-      if (card.table) {
-        extraHtml += `
-          <table class="responsive-table">
-            <thead>
-              <tr>${card.table.headers.map(h => `<th>${h}</th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              ${card.table.rows.map(row => `
-                <tr>${row.map((cell, idx) => `<td data-label="${card.table.headers[idx]}">${cell}</td>`).join("")}</tr>
-              `).join("")}
-            </tbody>
-          </table>`;
-      }
-
-      modalContentEl.innerHTML = `
-        <div class="modal-visual">${getCardSvg(card)}</div>
-        <h2 class="modal-title">${card.title}</h2>
-        <p class="modal-subtitle">${card.summary}</p>
-        ${extraHtml || `<p style="color:var(--text-muted);font-size:0.9rem;">此為骨架佔位卡。未來於 <code>COMPLETED_CARDS</code> 或外部 JSON 填入內容與 SVG 圖示後即可自動顯示完整資訊。</p>`}
-      `;
-
-      modalEl.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      modalEl.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    modalEl.addEventListener("click", e => { if (e.target === modalEl) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-    searchInputEl.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderCards();
-    });
-
-    // 初始化
     renderTabs();
-    renderCards();
+    renderGrid();
   </script>
 </body>
 </html>
