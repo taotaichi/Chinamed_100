@@ -1051,5 +1051,11 @@
     renderFilters();
     renderGrid();
   </script>
+<script src="./batch1.js"></script>
+<script>
+  if (window.BATCH1_CARDS && typeof window.renderBatchCards === "function") {
+    window.renderBatchCards(window.BATCH1_CARDS);
+  }
+</script>
 </body>
 </html>
