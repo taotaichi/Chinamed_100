@@ -1053,9 +1053,42 @@
   </script>
 <script src="./batch1.js"></script>
 <script>
-  if (window.BATCH1_CARDS && typeof window.renderBatchCards === "function") {
-    window.renderBatchCards(window.BATCH1_CARDS);
-  }
+  (function () {
+    const cards = window.BATCH1_CARDS;
+    if (!Array.isArray(cards) || !cards.length) return;
+
+    const host =
+      document.querySelector("#cards-grid, #card-grid, .cards-grid, .grid, main") ||
+      document.body;
+
+    let box = document.getElementById("batch1-section");
+    if (!box) {
+      box = document.createElement("section");
+      box.id = "batch1-section";
+      box.style.cssText = "max-width:1120px;margin:24px auto;padding:0 16px;";
+      host.appendChild(box);
+    }
+
+    const items = cards
+      .map(
+        (c) => `
+          <article style="background:#fbf8f1;border:1px solid #ddd3be;border-left:5px solid ${c.color || "#8B5E3C"};border-radius:12px;padding:14px;">
+            <div style="font-size:12px;color:#666;">圖解 ${c.id}｜${c.topic}</div>
+            <h3 style="margin:4px 0;font-size:17px;color:#222;">${c.title}</h3>
+            <div style="font-size:13px;color:#555;margin-bottom:8px;">${c.subtitle || ""}</div>
+            <ul style="margin:0 0 8px 18px;padding:0;font-size:13px;color:#333;">
+              ${(c.points || []).map((p) => `<li>${p}</li>`).join("")}
+            </ul>
+            <div style="font-size:12px;color:#6b5b45;">${c.quote || ""}</div>
+          </article>`
+      )
+      .join("");
+
+    box.innerHTML = `
+      <h2 style="font-size:18px;margin:0 0 12px;">第二步第一批補齊（16 張）</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">${items}</div>
+    `;
+  })();
 </script>
 </body>
 </html>
