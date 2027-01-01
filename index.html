@@ -355,43 +355,56 @@
           <text x="54" y="156" text-anchor="middle" fill="#2f5d80" font-size="16" font-weight="bold">腎</text>
         </svg>`,
 
-      "organ-hub": (d) => `
-        <svg viewBox="0 0 320 340">
-          <rect x="12" y="14" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
-          <rect x="218" y="14" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
-          <rect x="12" y="128" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
-          <rect x="218" y="128" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
-          <rect x="12" y="242" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
-          <rect x="218" y="242" width="90" height="82" rx="8" fill="#fcfaf4" stroke="#3d6b47" stroke-width="1.6"/>
-          <circle cx="160" cy="170" r="46" fill="#3d6b47" opacity="0.16" stroke="#3d6b47" stroke-width="2"/>
-          <text x="160" y="182" text-anchor="middle" font-family="serif" font-size="40" font-weight="bold" fill="#3d6b47">${d.char || "肝"}</text>
-          <g font-size="11" fill="#23211e" text-anchor="middle">
-            <text x="57" y="52" font-weight="bold">1 主疏泄</text><text x="57" y="70" fill="#5c574e">條達氣機</text>
-            <text x="57" y="166" font-weight="bold">2 主藏血</text><text x="57" y="184" fill="#5c574e">人臥血歸</text>
-            <text x="57" y="280" font-weight="bold">3 開竅於目</text><text x="57" y="298" fill="#5c574e">肝血養眼</text>
-            <text x="263" y="52" font-weight="bold">4 其華在爪</text><text x="263" y="70" fill="#5c574e">筋之餘也</text>
-            <text x="263" y="166" font-weight="bold">5 在志為怒</text><text x="263" y="184" fill="#5c574e">五行屬木</text>
-            <text x="263" y="280" font-weight="bold">6 應春季</text><text x="263" y="298" fill="#5c574e">青色酸味</text>
-          </g>
-        </svg>`,
+"organ-hub": (d) => {
+  const c = d.color || "#3d6b47";
+  const h = d.hub || [
+    ["1 功能一", "說明"], ["2 功能二", "說明"], ["3 功能三", "說明"],
+    ["4 功能四", "說明"], ["5 功能五", "說明"], ["6 功能六", "說明"]
+  ];
+  return `
+    <svg viewBox="0 0 320 340">
+      <rect x="12" y="14" width="90" height="82" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.6"/>
+      <rect x="218" y="14" width="90" height="82" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.6"/>
+      <rect x="12" y="128" width="90" height="82" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.6"/>
+      <rect x="218" y="128" width="90" height="82" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.6"/>
+      <rect x="12" y="242" width="90" height="82" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.6"/>
+      <rect x="218" y="242" width="90" height="82" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.6"/>
+      <circle cx="160" cy="170" r="46" fill="${c}" opacity="0.16" stroke="${c}" stroke-width="2"/>
+      <text x="160" y="182" text-anchor="middle" font-family="serif" font-size="40" font-weight="bold" fill="${c}">${d.char || "肝"}</text>
+      <g font-size="11" fill="#23211e" text-anchor="middle">
+        <text x="57" y="52" font-weight="bold">${h[0][0]}</text><text x="57" y="70" fill="#5c574e">${h[0][1]}</text>
+        <text x="57" y="166" font-weight="bold">${h[1][0]}</text><text x="57" y="184" fill="#5c574e">${h[1][1]}</text>
+        <text x="57" y="280" font-weight="bold">${h[2][0]}</text><text x="57" y="298" fill="#5c574e">${h[2][1]}</text>
+        <text x="263" y="52" font-weight="bold">${h[3][0]}</text><text x="263" y="70" fill="#5c574e">${h[3][1]}</text>
+        <text x="263" y="166" font-weight="bold">${h[4][0]}</text><text x="263" y="184" fill="#5c574e">${h[4][1]}</text>
+        <text x="263" y="280" font-weight="bold">${h[5][0]}</text><text x="263" y="298" fill="#5c574e">${h[5][1]}</text>
+      </g>
+    </svg>`;
+},
 
-      "five-bands": () => `
-        <svg viewBox="0 0 320 340">
-          ${[
-            ["怒","肝","怒傷肝 · 氣上","#3d6b47","↑",10],
-            ["喜","心","喜傷心 · 氣緩","#b83b2d","≈",74],
-            ["思","脾","思傷脾 · 氣結","#a67c2e","◎",138],
-            ["悲","肺","悲傷肺 · 氣消","#7c7652","•••",202],
-            ["恐","腎","恐傷腎 · 氣下","#2f5d80","↓",266]
-          ].map(([e,o,txt,c,sym,y]) => `
-            <rect x="10" y="${y}" width="300" height="56" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.8"/>
-            <circle cx="42" cy="${y+28}" r="18" fill="${c}"/><text x="42" y="${y+34}" text-anchor="middle" fill="#fff" font-weight="bold">${e}</text>
-            <text x="74" y="${y+33}" font-size="12" fill="#23211e">→</text>
-            <circle cx="104" cy="${y+28}" r="18" fill="#fff" stroke="${c}" stroke-width="2"/><text x="104" y="${y+34}" text-anchor="middle" fill="${c}" font-weight="bold">${o}</text>
-            <text x="134" y="${y+33}" font-size="13" font-weight="bold" fill="#23211e">${txt}</text>
-            <text x="292" y="${y+35}" text-anchor="end" font-size="18" font-weight="bold" fill="${c}">${sym}</text>
-          `).join("")}
-        </svg>`,
+"five-bands": (d) => {
+  const rows = d.bands || [
+    ["怒","肝","怒傷肝 · 氣上","#3d6b47","↑"],
+    ["喜","心","喜傷心 · 氣緩","#b83b2d","≈"],
+    ["思","脾","思傷脾 · 氣結","#a67c2e","◎"],
+    ["悲","肺","悲傷肺 · 氣消","#7c7652","•••"],
+    ["恐","腎","恐傷腎 · 氣下","#2f5d80","↓"]
+  ];
+  return `
+    <svg viewBox="0 0 320 340">
+      ${rows.map(([e,o,txt,c,sym], idx) => {
+        const y = 10 + idx * 64;
+        return `
+          <rect x="10" y="${y}" width="300" height="56" rx="8" fill="#fcfaf4" stroke="${c}" stroke-width="1.8"/>
+          <circle cx="42" cy="${y+28}" r="18" fill="${c}"/><text x="42" y="${y+34}" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">${e}</text>
+          <text x="70" y="${y+33}" font-size="12" fill="#23211e">→</text>
+          <circle cx="102" cy="${y+28}" r="18" fill="#fff" stroke="${c}" stroke-width="2"/><text x="102" y="${y+34}" text-anchor="middle" fill="${c}" font-size="10" font-weight="bold">${o}</text>
+          <text x="130" y="${y+33}" font-size="11.5" font-weight="bold" fill="#23211e">${txt}</text>
+          <text x="296" y="${y+34}" text-anchor="end" font-size="11" font-weight="bold" fill="${c}">${sym}</text>
+        `;
+      }).join("")}
+    </svg>`;
+},
 
       "wuxing-matrix": () => `
         <svg viewBox="0 0 320 340">
@@ -504,16 +517,221 @@
         </svg>`
     };
 
-    const SEED_CARDS = [
-      { no: "005", topicId: "T08", title: "經絡總覽", sub: "十二經脈的名稱、手足、陰陽、臟腑與當令時辰", layout: "meridian-list" },
-      { no: "006", topicId: "T02", title: "肝：將軍之官", sub: "傳統中醫怎麼看「肝」—它主管什麼、對應什麼", layout: "organ-hub", char: "肝" },
-      { no: "018", topicId: "T03", title: "十二時辰養生鐘", sub: "子午流注：一天十二個時辰，各有一個當令的臟腑", layout: "clock" },
-      { no: "031", topicId: "T04", title: "五行對應總表", sub: "木、火、土、金、水：相生、相剋，與身體和自然的對應", layout: "wuxing-matrix" },
-      { no: "041", topicId: "T05", title: "五志與五臟", sub: "怒、喜、思、悲、恐—傳統中醫怎麼把情緒和臟腑連在一起", layout: "five-bands" },
-      { no: "051", topicId: "T06", title: "陰與陽：一張圖看懂", sub: "中醫最基本的一組觀念：一體的兩面，互相對應、互相變化", layout: "yinyang-split" },
-      { no: "057", topicId: "T07", title: "氣：元氣、宗氣、營氣、衛氣", sub: "中醫說的四種「氣」：從哪裡來、在哪裡、做什麼", layout: "qi-body" },
-      { no: "075", topicId: "T09", title: "食物的寒・涼・平・溫・熱", sub: "餐桌上常見的食物，傳統上怎麼分「性」與「味」", layout: "food-grid" }
-    ];
+const SEED_CARDS = [
+  // ========== 主題 01｜中醫基礎（5張：001–005） ==========
+  {
+    no: "001", topicId: "T01", layout: "yinyang-split",
+    title: "陰陽總覽",
+    sub: "一體的兩面：對立、互根、消長與轉化",
+    color: "#23211e",
+    badge: "基礎"
+  },
+  {
+    no: "002", topicId: "T01", layout: "wuxing-matrix",
+    title: "五行總覽",
+    sub: "木、火、土、金、水：相生資養、相剋制約",
+    color: "#3d6b47",
+    badge: "基礎"
+  },
+  {
+    no: "003", topicId: "T01", layout: "qi-body",
+    title: "氣血津液總覽",
+    sub: "維持生命的四種基本物質：推動、濡養與滋潤",
+    color: "#a67c2e",
+    badge: "基礎"
+  },
+  {
+    no: "004", topicId: "T01", layout: "five-bands",
+    title: "臟腑總覽",
+    sub: "五臟藏精氣而不瀉，六腑傳化物而不藏",
+    color: "#b83b2d",
+    badge: "基礎",
+    bands: [
+      ["木", "肝膽", "疏泄藏血 · 決斷", "#3d6b47", "春"],
+      ["火", "心小腸", "主血脈神志 · 泌別清濁", "#b83b2d", "夏"],
+      ["土", "脾胃", "運化統血 · 受納腐熟", "#a67c2e", "長夏"],
+      ["金", "肺大腸", "主氣司呼吸 · 傳導糟粕", "#7c7652", "秋"],
+      ["水", "腎膀胱", "藏精主水 · 貯尿排尿", "#2f5d80", "冬"]
+    ]
+  },
+  {
+    no: "005", topicId: "T01", layout: "meridian-list",
+    title: "經絡總覽",
+    sub: "十二經脈的名稱、手足、陰陽、臟腑與當令時辰",
+    color: "#2f5d80",
+    badge: "基礎"
+  },
+
+  // ========== 主題 02｜五臟六腑（12張：006–017） ==========
+  {
+    no: "006", topicId: "T02", layout: "organ-hub",
+    title: "肝：將軍之官",
+    sub: "傳統中醫怎麼看「肝」—它主管什麼、對應什麼",
+    char: "肝", color: "#3d6b47",
+    hub: [
+      ["1 主疏泄", "條達氣機"],
+      ["2 主藏血", "人臥血歸"],
+      ["3 開竅於目", "肝血養眼"],
+      ["4 其華在爪", "筋之餘也"],
+      ["5 在志為怒", "五行屬木"],
+      ["6 應春季", "青色酸味"]
+    ]
+  },
+  {
+    no: "007", topicId: "T02", layout: "organ-hub",
+    title: "心：君主之官",
+    sub: "主血脈與神明，開竅於舌，對應夏季",
+    char: "心", color: "#b83b2d",
+    hub: [
+      ["1 主血脈", "推動血行"],
+      ["2 主神明", "思維意識"],
+      ["3 開竅於舌", "舌尖對應"],
+      ["4 其華在面", "氣色紅潤"],
+      ["5 在志為喜", "五行屬火"],
+      ["6 應夏季", "赤色苦味"]
+    ]
+  },
+  {
+    no: "008", topicId: "T02", layout: "organ-hub",
+    title: "脾：倉廩之官",
+    sub: "後天之本，主運化水穀與統血，對應長夏",
+    char: "脾", color: "#a67c2e",
+    hub: [
+      ["1 主運化", "轉化水穀"],
+      ["2 主統血", "固攝血行"],
+      ["3 開竅於口", "唇色紅潤"],
+      ["4 主四肢", "肌肉充盈"],
+      ["5 在志為思", "五行屬土"],
+      ["6 應長夏", "黃色甘味"]
+    ]
+  },
+  {
+    no: "009", topicId: "T02", layout: "organ-hub",
+    title: "肺：相傅之官",
+    sub: "主氣司呼吸、宣發肅降，外合皮毛，對應秋季",
+    char: "肺", color: "#7c7652",
+    hub: [
+      ["1 主氣呼吸", "吸入清氣"],
+      ["2 宣發肅降", "布散津液"],
+      ["3 開竅於鼻", "嗅覺通暢"],
+      ["4 其華在毛", "護衛肌表"],
+      ["5 在志為悲", "五行屬金"],
+      ["6 應秋季", "白色辛味"]
+    ]
+  },
+  {
+    no: "010", topicId: "T02", layout: "organ-hub",
+    title: "腎：作強之官",
+    sub: "先天之本，藏精主水、納氣生髓，對應冬季",
+    char: "腎", color: "#2f5d80",
+    hub: [
+      ["1 主藏精", "生長發育"],
+      ["2 主水液", "氣化津液"],
+      ["3 開竅於耳", "與二陰通"],
+      ["4 其華在髮", "骨髓充盈"],
+      ["5 在志為恐", "五行屬水"],
+      ["6 應冬季", "黑色鹹味"]
+    ]
+  },
+  {
+    no: "011", topicId: "T02", layout: "organ-hub",
+    title: "心包：臣使之官",
+    sub: "心的外圍護衛，代心受邪、代心行令",
+    char: "包", color: "#b83b2d",
+    hub: [
+      ["1 護衛心臟", "代心受邪"],
+      ["2 喜樂出焉", "舒暢情志"],
+      ["3 表裡三焦", "互為相應"],
+      ["4 當令戌時", "19–21點"],
+      ["5 五行屬火", "相火同行"],
+      ["6 循行手臂", "內側中線"]
+    ]
+  },
+  {
+    no: "012", topicId: "T02", layout: "organ-hub",
+    title: "膽：中正之官",
+    sub: "貯存膽汁助消化，主決斷勇氣，與肝相表裡",
+    char: "膽", color: "#3d6b47",
+    hub: [
+      ["1 貯藏膽汁", "助化膏脂"],
+      ["2 主決斷", "勇氣與判斷"],
+      ["3 表裡肝臟", "木氣相通"],
+      ["4 當令子時", "23–1點"],
+      ["5 奇恆之腑", "藏精不瀉"],
+      ["6 宜早安睡", "養護陽氣"]
+    ]
+  },
+  {
+    no: "013", topicId: "T02", layout: "organ-hub",
+    title: "小腸：受盛之官",
+    sub: "受盛胃中食糜，泌別清濁，與心相表裡",
+    char: "腸", color: "#b83b2d",
+    hub: [
+      ["1 受盛化物", "承接食糜"],
+      ["2 泌別清濁", "分開精微"],
+      ["3 表裡心臟", "火氣相通"],
+      ["4 當令未時", "13–15點"],
+      ["5 清者歸脾", "轉化氣血"],
+      ["6 濁者下傳", "膀胱大腸"]
+    ]
+  },
+  {
+    no: "014", topicId: "T02", layout: "organ-hub",
+    title: "胃：倉廩之官",
+    sub: "水穀之海，主受納腐熟食物，喜潤惡燥",
+    char: "胃", color: "#a67c2e",
+    hub: [
+      ["1 主受納", "容納飲食"],
+      ["2 主腐熟", "初步消化"],
+      ["3 以降為順", "胃氣下行"],
+      ["4 表裡脾臟", "土氣相通"],
+      ["5 當令辰時", "7–9點"],
+      ["6 宜食早餐", "溫熱適中"]
+    ]
+  },
+  {
+    no: "015", topicId: "T02", layout: "organ-hub",
+    title: "大腸：傳導之官",
+    sub: "傳導糟粕、吸收水分，與肺相表裡",
+    char: "大", color: "#7c7652",
+    hub: [
+      ["1 傳導糟粕", "排出廢物"],
+      ["2 主津液", "重吸水分"],
+      ["3 表裡肺臟", "金氣相通"],
+      ["4 當令卯時", "5–7點"],
+      ["5 晨起排便", "順應經氣"],
+      ["6 肺氣肅降", "助腸蠕動"]
+    ]
+  },
+  {
+    no: "016", topicId: "T02", layout: "organ-hub",
+    title: "膀胱：州都之官",
+    sub: "貯藏與排泄尿液，仰賴腎氣氣化，與腎相表裡",
+    char: "膀", color: "#2f5d80",
+    hub: [
+      ["1 貯藏尿液", "暫存水液"],
+      ["2 氣化排出", "腎氣推動"],
+      ["3 表裡腎臟", "水氣相通"],
+      ["4 當令申時", "15–17點"],
+      ["5 足太陽經", "陽氣最盛"],
+      ["6 適量補水", "代謝順暢"]
+    ]
+  },
+  {
+    no: "017", topicId: "T02", layout: "organ-hub",
+    title: "三焦：決瀆之官",
+    sub: "氣機與水液運行的總通道，分為上、中、下三焦",
+    char: "焦", color: "#b83b2d",
+    hub: [
+      ["1 上焦如霧", "心肺宣散"],
+      ["2 中焦如漚", "脾胃運化"],
+      ["3 下焦如瀆", "腎與膀胱"],
+      ["4 通行元氣", "聯繫臟腑"],
+      ["5 當令亥時", "21–23點"],
+      ["6 宜靜休養", "準備入睡"]
+    ]
+  }
+];
 
     function build100Cards() {
       const map = new Map(SEED_CARDS.map(c => [c.no, c]));
